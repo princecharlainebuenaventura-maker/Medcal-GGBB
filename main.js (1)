@@ -1,0 +1,34 @@
+function showTip() {
+  const symptom = document.getElementById("symptomInput").value.toLowerCase();
+  const tipOutput = document.getElementById("tipOutput");
+
+  const tips = {
+    "headache": "Drink water, rest, and avoid bright screens.",
+    "migraine": "Rest in a dark room, hydrate, and avoid triggers.",
+    "fever": "Stay hydrated, rest, and take light meals.",
+    "cough": "Drink warm fluids and avoid cold drinks.",
+    "stomach ache": "Eat light food, avoid spicy meals, and rest.",
+    "cold": "Drink warm fluids, rest, cover your nose and mouth, and keep warm.",
+    "sore throat": "Drink warm liquids, gargle salt water, and rest your voice.",
+    "nausea": "Eat light food, sip clear fluids, and rest.",
+    "flu": "Stay hydrated, rest, and see a doctor if severe.",
+    "backpain": "Rest, apply heat or cold, and do gentle stretches.",
+    "toothache": "Rinse your mouth with warm salt water, avoid very hot or cold food, and see a dentist if it persists.",
+    "earache": "Avoid inserting anything into your ear, use warm compress, and consult a doctor if it worsens.",
+    "diarrhea": "Drink plenty of fluids and eat light food. Avoid dairy and greasy meals.",
+    "constipation": "Drink water, eat fiber-rich food, and move around gently.",
+    "allergy": "Avoid allergens, take antihistamines if safe, and rest.",
+    "dizziness": "Sit or lie down, drink water, and avoid sudden movements.",
+    "muscle pain": "Rest, apply heat or cold, and stretch gently.",
+    "rash": "Avoid scratching, keep the area clean, and use mild creams if safe.",
+    "insomnia": "Maintain a sleep routine, avoid caffeine before bed, and relax.",
+    "anxiety": "Take deep breaths, rest, and talk to someone you trust.",
+    "dehydration": "Drink water or oral rehydration solutions frequently."
+  };
+
+  if (tips[symptom]) {
+    tipOutput.innerText = tips[symptom];
+  } else {
+    tipOutput.innerText = "Tip not found. Try common symptoms like 'headache', 'fever', 'cold', or 'toothache'.";
+  }
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medac - Medical Tips</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Medac</h1>
+    <p>Type your symptom and get helpful tips!</p>
+    <input type="text" id="symptomInput" placeholder="e.g., headache">
+    <button onclick="showTip()">Get Tip</button>
+    <div id="tipOutput"></div>
+  </div>
+
+  <!-- Link your JavaScript file here -->
+  <script src="main.js"></script>
+</body>
+</html>
+<h2>📅 Appointment Calendar</h2>
+<p>Select a date for your appointment:</p>
+
+<input type="date" id="datePicker">
+<button onclick="addAppointment()">Circle</button>
+
+<div id="appointments"></div>
+<!-- Add this right before </body> -->
+<div id="versionTag">Beta 1.1</div>
+
+<style>
+  <p id="version">Beta 1.2</p>
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    background: #2e7d32;
+    color: white;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    opacity: 0.8;
+  }
+</style>
+<!-- Notes box -->
+<div id="notesBox">
+  <h4>📝 Notes</h4>
+  <textarea id="noteInput" placeholder="Write something..."></textarea>
+  <button onclick="saveNote()">Save</button>
+</div>
+
+<style>
+  #notesBox {
+    position: fixed;
+    bottom: 8px;
+    right: 8px;
+    background: #c8e6c9;
+    border: 1.5px solid #2e7d32;
+    border-radius: 6px;
+    padding: 6px;
+    width: 160px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  #notesBox h4 {
+    margin: 0 0 3px 0;
+    font-size: 12px;
+    color: #2e7d32;
+  }
+
+  #noteInput {
+    width: 100%;
+    height: 50px;
+    border: 1px solid #2e7d32;
+    border-radius: 4px;
+    padding: 3px;
+    font-size: 12px;
+    resize: none;
+  }
+
+  #notesBox button {
+    margin-top: 4px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 12px;
+    cursor: pointer;
+  <h2>📅 Appointment Calendar</h2>
+<p>Select a date for your appointment:</p>
+
+<input type="date" id="datePicker">
+<button onclick="addAppointment()">Circle</button>
+
+<div id="appointments"></div><div id="notesBox">
+  <h4>📝 Notes</h4>
+  <textarea id="noteInput" placeholder="Write something..." rows="3" style="width:100%;"></textarea>
+  <button onclick="saveNote()">Save</button>
+  <div id="allNotes" style="margin-top:5px;"></div>
+</div>
+
+<script>
+  // Load saved notes on page load
+  window.onload = function() {
+    const notes = JSON.parse(localStorage.getItem('medcalNotes')) || [];
+    displayNotes(notes);
+  }
+
+  function saveNote() {
+    const noteInput = document.getElementById('noteInput');
+    const note = noteInput.value;
+    
+    // Check if note is empty
+    if (note === null || note === undefined || note === '') {
+      alert('Please write a note first!');
+      return;
+    }
+
+    // Save the note
+    let notes = JSON.parse(localStorage.getItem('medcalNotes')) || [];
+    notes.push(note);
+    localStorage.setItem('medcalNotes', JSON.stringify(notes));
+
+    // Clear the textarea
+    noteInput.value = '';
+
+    // Display saved notes
+    displayNotes(notes);
+  }
+
+  function displayNotes(notes) {
+    const allNotesDiv = document.getElementById('allNotes');
+    allNotesDiv.innerHTML = '';
+    notes.forEach(note => {
+      const div = document.createElement('div');
+      div.textContent = `🩺 ${note}`;
+      div.style.background = '#c8e6c9';
+      div.style.padding = '4px';
+      div.style.margin = '2px 0';
+      div.style.borderRadius = '4px';
+      allNotesDiv.appendChild(div);
+    });
+  }
+</script>
+<script>
+function saveNote() {
+  const noteInput = document.getElementById('noteInput');
+  const note = noteInput.value; // don’t trim yet
+  if (!note || note.length === 0) {
+    alert('Please write a note first!');
+  } else {
+    localStorage.setItem('medcalNote', note);
+    alert('🩺 Note saved!');
+  }
+}
+</script>
+<!-- Notes Box -->
+<div id="notesBox">
+  <h4>📝 Notes</h4>
+  <textarea id="noteInput" placeholder="Write something..." rows="3" style="width:100%;"></textarea>
+  <button onclick="saveNote()">Save</button>
+  <button onclick="reviewNotes()">Review All</button>
+  <div id="allNotes" style="margin-top:5px;"></div>
+</div>
+
+<!-- Review Popup -->
+<div id="reviewPopup" style="display:none; position:fixed; top:10%; left:10%; width:80%; height:80%; background:#f1f8f6; border:2px solid #2e7d32; border-radius:8px; padding:10px; overflow-y:auto; z-index:1000;">
+  <h3>🩺 All Notes</h3>
+  <div id="reviewContent"></div>
+  <button onclick="closeReview()" style="margin-top:10px; background:#2e7d32; color:white; padding:5px 10px; border:none; border-radius:5px;">Close</button>
+</div>
+
+<script>
+  // Load saved notes on page load
+  window.onload = function() {
+    const notes = JSON.parse(localStorage.getItem('medcalNotes')) || [];
+    displayNotes(notes);
+  }
+
+  function saveNote() {
+    const noteInput = document.getElementById('noteInput');
+    const note = noteInput.value;
+    if (!note || note.length === 0) { alert('Please write a note first!'); return; }
+
+    let notes = JSON.parse(localStorage.getItem('medcalNotes')) || [];
+    notes.push(note);
+    localStorage.setItem('medcalNotes', JSON.stringify(notes));
+
+    noteInput.value = '';
+    displayNotes(notes);
+  }
+
+  function displayNotes(notes) {
+    const allNotesDiv = document.getElementById('allNotes');
+    allNotesDiv.innerHTML = '';
+    notes.forEach(note => {
+      const div = document.createElement('div');
+      div.textContent = `🩺 ${note}
